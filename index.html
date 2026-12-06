@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lịch Âm Phật Giáo</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf6ea;--card:#fffdf7;--text:#2b2118;--muted:#8a7a66;--line:#eadfc8;--accent:#b8692a;--gold:#d99a2b;--fast:#5b8a4a;--sel:#f6e3c0;--sun:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1511;--card:#241d17;--text:#f1e7d6;--muted:#a39480;--line:#3a3025;--accent:#e08a45;--gold:#f0b44a;--fast:#8bc177;--sel:#4a3720;--sun:#ef6b5b}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:18px;margin:0 0 2px;text-align:center;color:var(--accent)}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:16px;cursor:pointer}
+.nav .t{flex:1;text-align:center;font-weight:600}
+.nav .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.today-btn{display:block;margin:0 auto 10px;background:var(--accent);color:#fff;border:0;border-radius:20px;padding:6px 16px;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.dow:last-child,.dow:first-child{color:var(--sun)}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:8px;aspect-ratio:1/1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0;color:var(--text);font-family:inherit}
+.cell.empty{visibility:hidden}
+.cell .s{font-size:16px;font-weight:600}
+.cell .l{font-size:10px;color:var(--muted)}
+.cell.sun .s{color:var(--sun)}
+.cell.fast .l{color:var(--fast);font-weight:700}
+.cell.hol{border-color:var(--gold)}
+.cell.hol .l{color:var(--gold);font-weight:700}
+.cell.today{outline:2px solid var(--accent)}
+.cell.sel{background:var(--sel)}
+.dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin:10px 0}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.card h2{font-size:14px;margin:0 0 6px;color:var(--accent)}
+.card p{margin:2px 0;font-size:14px}
+.ev{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.ev:first-of-type{border-top:0}
+.ev b{min-width:84px;color:var(--gold)}
+.ev span small{display:block;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0;background:var(--sel)}
+:root{--hh:#2f8f83}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hh:#4fc2b3}}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:8px 4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cell.hh{border-color:var(--hh)}.cell.hh .l{color:var(--hh);font-weight:700}
+.dot.hh{background:var(--hh)}
+.ev.hh b{color:var(--hh)}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.set label:first-of-type{border-top:0}
+.set select,.set input[type=time]{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:14px}
+.set input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.set button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;margin-top:8px}
+.msg{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>☸ Lịch Âm Phật Giáo</h1>
+  <div class="sub" id="sub"></div>
+  <div class="tabs" id="tabs"><button data-m="pg">☸ Phật giáo</button><button data-m="hh">🌾 Hòa Hảo</button><button data-m="all">Cả hai</button></div>
+  <div class="nav">
+    <button id="prev" aria-label="Tháng trước">‹</button>
+    <div class="t" id="title"></div>
+    <button id="next" aria-label="Tháng sau">›</button>
+  </div>
+  <button class="today-btn" id="todayBtn">Hôm nay</button>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i style="background:var(--gold)"></i>Ngày lễ Phật giáo</span>
+    <span id="lgHH"><i style="background:var(--hh)"></i>Lễ Hòa Hảo</span>
+    <span><i style="background:var(--fast)"></i>Mùng 1 / Rằm</span>
+  </div>
+  <div class="card" id="detail"></div>
+  <div class="card"><h2>Các ngày lễ sắp tới</h2><div id="upcoming"></div></div>
+  <div class="card set"><h2>🔔 Thông báo nhắc lễ</h2>
+    <label>Bật thông báo<input type="checkbox" id="nOn"></label>
+    <label>Nhắc trước<select id="nLead"><option value="0">Đúng ngày</option><option value="1">1 ngày</option><option value="3">3 ngày</option><option value="7">7 ngày</option></select></label>
+    <label>Giờ nhắc<input type="time" id="nTime" value="07:00"></label>
+    <label>Nhắc cả mùng 1 &amp; rằm (ăn chay)<input type="checkbox" id="nFast"></label>
+    <button id="nTest">Gửi thông báo thử</button>
+    <div class="msg" id="nMsg">Thông báo theo lịch đang chọn ở trên (Phật giáo / Hòa Hảo / Cả hai).</div>
+  </div>
+</div>
+<script>
+function INT(d){return Math.floor(d)}
+function jdFromDate(dd,mm,yy){var a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;
+var jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;
+if(jd<2299161)jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083;return jd}
+function NewMoon(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+var Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+var Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+var F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+var C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);
+C1+=-0.4068*Math.sin(Mpr*dr)+0.0161*Math.sin(dr*2*Mpr)-0.0004*Math.sin(dr*3*Mpr);
+C1+=0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mpr));
+C1+=-0.0074*Math.sin(dr*(M-Mpr))+0.0004*Math.sin(dr*(2*F+M));
+C1+=-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mpr));
+C1+=0.0010*Math.sin(dr*(2*F-Mpr))+0.0005*Math.sin(dr*(2*Mpr+M));
+var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+return Jd1+C1-dt}
+function SunLongitude(j){var T=(j-2451545.0)/36525,T2=T*T,dr=Math.PI/180;
+var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+var L0=280.46645+36000.76983*T+0.0003032*T2;
+var DL=(1.9146-0.004817*T-0.000014*T2)*Math.sin(dr*M);
+DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.00029*Math.sin(dr*3*M);
+var L=(L0+DL)*dr;return L-Math.PI*2*INT(L/(Math.PI*2))}
+function getSunLong(d,tz){return INT(SunLongitude(d-0.5-tz/24)/Math.PI*6)}
+function getNM(k,tz){return INT(NewMoon(k)+0.5+tz/24)}
+function getM11(yy,tz){var off=jdFromDate(31,12,yy)-2415021,k=INT(off/29.530588853),nm=getNM(k,tz);
+if(getSunLong(nm,tz)>=9)nm=getNM(k-1,tz);return nm}
+function getLeapOff(a11,tz){var k=INT((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=getSunLong(getNM(k+i,tz),tz);
+do{last=arc;i++;arc=getSunLong(getNM(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function solar2lunar(dd,mm,yy){var tz=7,dn=jdFromDate(dd,mm,yy),k=INT((dn-2415021.076998695)/29.530588853);
+var ms=getNM(k+1,tz);if(ms>dn)ms=getNM(k,tz);
+var a11=getM11(yy,tz),b11=a11,ly;
+if(a11>=ms){ly=yy;a11=getM11(yy-1,tz)}else{ly=yy+1;b11=getM11(yy+1,tz)}
+var ld=dn-ms+1,diff=INT((ms-a11)/29),leap=0,lm=diff+11;
+if(b11-a11>365){var lo=getLeapOff(a11,tz);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}
+if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{d:ld,m:lm,y:ly,leap:leap}}
+
+var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],
+CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+function canChi(y){return CAN[(y+6)%10]+" "+CHI[(y+8)%12]}
+
+// Lễ Phật giáo theo ngày âm lịch: "ngày/tháng"
+var HOL_PG={
+"1/1":["Tết Nguyên Đán · Vía Phật Di Lặc","Ngày đầu năm mới, cũng là vía đức Phật Di Lặc."],
+"15/1":["Rằm tháng Giêng (Thượng nguyên)","Lễ cầu an đầu năm tại các chùa."],
+"8/2":["Vía Đức Phật Thích Ca xuất gia","Kỷ niệm ngày Thái tử Tất Đạt Đa rời hoàng cung đi tìm đạo."],
+"15/2":["Phật Thích Ca nhập Niết bàn","Kỷ niệm ngày Đức Phật viên tịch."],
+"19/2":["Vía Quán Thế Âm Bồ Tát đản sinh","Ngày vía Bồ Tát Quán Thế Âm."],
+"15/4":["Lễ Phật đản (Vesak)","Kỷ niệm ngày Đức Phật đản sinh. Cũng là ngày Kiết hạ an cư."],
+"19/6":["Vía Quán Thế Âm Bồ Tát thành đạo","Ngày vía Bồ Tát Quán Thế Âm thành đạo."],
+"13/7":["Vía Đại Thế Chí Bồ Tát","Ngày vía Bồ Tát Đại Thế Chí."],
+"15/7":["Lễ Vu Lan · Giải hạ","Báo hiếu cha mẹ, cầu siêu cho tổ tiên; kết thúc mùa an cư."],
+"30/7":["Vía Địa Tạng Vương Bồ Tát","Ngày vía Bồ Tát Địa Tạng (có thể rơi vào 29/7 nếu tháng thiếu)."],
+"19/9":["Vía Quán Thế Âm Bồ Tát xuất gia","Ngày vía Bồ Tát Quán Thế Âm xuất gia."],
+"15/10":["Rằm tháng Mười (Hạ nguyên)","Lễ cầu an, tạ ơn cuối năm."],
+"17/11":["Vía Đức Phật A Di Đà","Ngày vía Phật A Di Đà, giáo chủ cõi Cực Lạc."],
+"8/12":["Lễ Phật thành đạo","Kỷ niệm ngày Đức Phật thành đạo dưới cội bồ đề."]
+};
+// Lễ Phật giáo Hòa Hảo (âm lịch). Hai đại lễ 18/5 và 25/11 theo Hiến chương Giáo hội; hai ngày còn lại để tham khảo, có thể sửa tại đây.
+var HOL_HH={
+"25/2":["Ngày Đức Huỳnh Giáo Chủ vắng mặt (tham khảo)","Ngày tưởng niệm Đức Huỳnh Giáo Chủ năm 1947. Nên đối chiếu với Ban Trị sự địa phương."],
+"18/5":["Đại lễ Khai đạo Phật giáo Hòa Hảo","Kỷ niệm ngày Đức Huỳnh Giáo Chủ khai sáng đạo (18/5 Kỷ Mão, 1939). Lễ chính diễn ra từ 16 đến 18/5 tại An Hòa Tự, Phú Tân, An Giang."],
+"12/8":["Ngày Đức Phật Thầy Tây An viên tịch (tham khảo)","Ngày tưởng niệm Đức Phật Thầy Tây An (Đoàn Minh Huyên). Nên đối chiếu với Ban Trị sự địa phương."],
+"25/11":["Đại lễ Đản sinh Đức Huỳnh Giáo Chủ","Kỷ niệm ngày Đức Huỳnh Giáo Chủ (Huỳnh Phú Sổ) ra đời năm Canh Thân 1920."]
+};
+var mode="pg";
+function info(dd,mm,yy){var L=solar2lunar(dd,mm,yy),key=L.d+"/"+L.m,hs=[];
+ if(!L.leap){if(mode!="hh"&&HOL_PG[key])hs.push({n:HOL_PG[key][0],t:HOL_PG[key][1],k:"pg"});
+  if(mode!="pg"&&HOL_HH[key])hs.push({n:HOL_HH[key][0],t:HOL_HH[key][1],k:"hh"})}
+ return{L:L,hs:hs,h:hs[0],fast:L.d==1||L.d==15}}
+var DOW=["CN","T2","T3","T4","T5","T6","T7"],DOWF=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
+var now=new Date(),T={d:now.getDate(),m:now.getMonth()+1,y:now.getFullYear()};
+var cur={m:T.m,y:T.y},sel={d:T.d,m:T.m,y:T.y};
+function $(i){return document.getElementById(i)}
+function lunarLabel(L){return L.d==1?L.d+"/"+L.m+(L.leap?"n":""):String(L.d)}
+function render(){
+ var first=new Date(cur.y,cur.m-1,1).getDay(),dim=new Date(cur.y,cur.m,0).getDate(),html="";
+ $("title").innerHTML="Tháng "+cur.m+" năm "+cur.y;
+ var mid=solar2lunar(15,cur.m,cur.y);
+ $("title").innerHTML+="<small>Âm lịch: tháng "+mid.m+(mid.leap?" nhuận":"")+" năm "+canChi(mid.y)+"</small>";
+ DOW.forEach(function(x){html+='<div class="dow">'+x+'</div>'});
+ for(var i=0;i<first;i++)html+='<div class="cell empty"></div>';
+ for(var d=1;d<=dim;d++){
+  var I=info(d,cur.m,cur.y),c="cell";
+  if((first+d-1)%7==0)c+=" sun";
+  if(I.hs.some(function(e){return e.k=="pg"}))c+=" hol";else if(I.hs.length)c+=" hh";else if(I.fast)c+=" fast";
+  if(d==T.d&&cur.m==T.m&&cur.y==T.y)c+=" today";
+  if(d==sel.d&&cur.m==sel.m&&cur.y==sel.y)c+=" sel";
+  html+='<button class="'+c+'" data-d="'+d+'"><span class="s">'+d+'</span><span class="l">'+lunarLabel(I.L)+'</span>'+(I.h?'<span class="dot'+(c.indexOf(" hh")>0?' hh':'')+'"></span>':'')+'</button>';
+ }
+ $("grid").innerHTML=html;
+ [].forEach.call(document.querySelectorAll(".cell[data-d]"),function(b){b.onclick=function(){sel={d:+b.dataset.d,m:cur.m,y:cur.y};render()}});
+ detail();
+}
+function detail(){
+ var I=info(sel.d,sel.m,sel.y),L=I.L,dt=new Date(sel.y,sel.m-1,sel.d);
+ var h="<h2>"+DOWF[dt.getDay()]+", "+sel.d+"/"+sel.m+"/"+sel.y+"</h2>";
+ h+="<p>Âm lịch: <b>ngày "+L.d+" tháng "+L.m+(L.leap?" (nhuận)":"")+" năm "+canChi(L.y)+"</b></p>";
+ h+="<p>Phật lịch: "+(L.y+544)+"</p>";
+ if(I.fast)h+='<span class="tag">🌿 Ngày '+(L.d==1?"mùng 1":"rằm")+' · ăn chay</span>';
+ I.hs.forEach(function(e){h+='<p style="margin-top:8px"><b style="color:var(--'+(e.k=="hh"?"hh":"gold")+')">'+(e.k=="hh"?"🌾 ":"☸ ")+e.n+'</b></p><p style="color:var(--muted)">'+e.t+'</p>'});
+ if(!I.hs.length&&!I.fast)h+='<p style="color:var(--muted)">Không có ngày lễ đặc biệt.</p>';
+ $("detail").innerHTML=h;
+}
+function upcoming(){
+ var out=[],base=new Date(T.y,T.m-1,T.d);
+ for(var i=0;i<400&&out.length<6;i++){
+  var dt=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i),I=info(dt.getDate(),dt.getMonth()+1,dt.getFullYear());
+  if(I.h)out.push({dt:dt,I:I,i:i});
+ }
+ $("upcoming").innerHTML=out.map(function(o){
+  var dt=o.dt,when=o.i==0?"Hôm nay":o.i==1?"Ngày mai":"Còn "+o.i+" ngày";
+  return '<div class="ev '+o.I.h.k+'" data-t="'+dt.getTime()+'"><b>'+dt.getDate()+"/"+(dt.getMonth()+1)+'</b><span>'+o.I.h.n+'<small>Âm '+o.I.L.d+"/"+o.I.L.m+" · "+when+'</small></span></div>';
+ }).join("");
+ [].forEach.call(document.querySelectorAll(".ev"),function(e){e.onclick=function(){
+  var dt=new Date(+e.dataset.t);sel={d:dt.getDate(),m:dt.getMonth()+1,y:dt.getFullYear()};cur={m:sel.m,y:sel.y};render();window.scrollTo(0,0)}});
+}
+function shift(n){cur.m+=n;if(cur.m<1){cur.m=12;cur.y--}if(cur.m>12){cur.m=1;cur.y++}render()}
+$("prev").onclick=function(){shift(-1)};$("next").onclick=function(){shift(1)};
+$("todayBtn").onclick=function(){cur={m:T.m,y:T.y};sel={d:T.d,m:T.m,y:T.y};render()};
+var tl=solar2lunar(T.d,T.m,T.y);
+$("sub").textContent="Hôm nay: ngày "+tl.d+"/"+tl.m+" âm lịch · "+canChi(tl.y);
+/* ===== Thông báo: APK dùng Capacitor LocalNotifications (nhắc cả khi đóng app); bản web chỉ nhắc khi đang mở trang ===== */
+var CAP=window.Capacitor,LN=CAP&&CAP.Plugins&&CAP.Plugins.LocalNotifications,isNative=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&LN);
+var S={on:false,lead:"1",time:"07:00",fast:false,mode:"pg"},timers=[];
+function load(){try{var v=JSON.parse(localStorage.getItem("lpg")||"{}");for(var k in v)S[k]=v[k]}catch(e){}mode=S.mode||"pg"}
+function save(){try{localStorage.setItem("lpg",JSON.stringify(S))}catch(e){}}
+function setMsg(t){$("nMsg").textContent=t}
+function err(e){setMsg("Lỗi: "+(e&&e.message||e))}
+function build(){var out=[],hm=S.time.split(":"),n=Date.now(),id=1,lead=+S.lead,b=new Date();
+ for(var i=0;i<400&&out.length<150;i++){
+  var d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i),I=info(d.getDate(),d.getMonth()+1,d.getFullYear()),items=I.hs.map(function(e){return e.n});
+  if(S.fast&&I.fast)items.push("Ngày "+(I.L.d==1?"mùng 1":"rằm")+" · ăn chay");
+  if(!items.length)continue;
+  var at=new Date(d.getFullYear(),d.getMonth(),d.getDate()-lead,+hm[0],+hm[1]);
+  if(at.getTime()<=n)continue;
+  var when=lead==0?"Hôm nay":"Còn "+lead+" ngày ("+d.getDate()+"/"+(d.getMonth()+1)+")";
+  out.push({id:id++,title:when+" · "+items[0],body:items.join(" · ")+" — âm lịch "+I.L.d+"/"+I.L.m,schedule:{at:at,allowWhileIdle:true}})}
+ return out}
+function notify(t,b){try{new Notification(t,{body:b})}catch(e){setMsg("Trình duyệt không hỗ trợ thông báo.")}}
+function webSched(list){timers.forEach(clearTimeout);timers=[];list.forEach(function(x){var ms=x.schedule.at-Date.now();if(ms>0&&ms<864e5)timers.push(setTimeout(function(){notify(x.title,x.body)},ms))})}
+function clearNative(){return LN.getPending().then(function(r){return r.notifications.length?LN.cancel(r):0})}
+function apply(){save();
+ if(!S.on){if(isNative)clearNative().catch(function(){});webSched([]);setMsg("Thông báo đang tắt.");return}
+ var list=build();
+ if(isNative){LN.requestPermissions().then(function(p){if(p.display!="granted"){setMsg("Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt Android.");return}
+  return clearNative().then(function(){return LN.schedule({notifications:list})}).then(function(){setMsg("Đã đặt "+list.length+" nhắc nhở cho 13 tháng tới.")})}).catch(err)}
+ else{try{Notification.requestPermission().then(function(p){if(p!="granted"){setMsg("Chưa được cấp quyền thông báo.");return}webSched(list);setMsg("Bản web chỉ nhắc khi đang mở trang. Hãy cài APK để nhắc cả khi đã đóng app.")})}catch(e){setMsg("Trình duyệt này không hỗ trợ thông báo. Hãy dùng bản APK.")}}}
+function ui(){[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.className=b.dataset.m==mode?"on":""});
+ $("nOn").checked=S.on;$("nLead").value=S.lead;$("nTime").value=S.time;$("nFast").checked=S.fast;$("lgHH").style.display=mode=="pg"?"none":""}
+[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.onclick=function(){mode=S.mode=b.dataset.m;save();ui();render();upcoming();if(S.on)apply()}});
+$("nOn").onchange=function(){S.on=this.checked;apply()};
+$("nLead").onchange=function(){S.lead=this.value;if(S.on)apply();else save()};
+$("nTime").onchange=function(){S.time=this.value||"07:00";if(S.on)apply();else save()};
+$("nFast").onchange=function(){S.fast=this.checked;if(S.on)apply();else save()};
+$("nTest").onclick=function(){if(isNative){LN.requestPermissions().then(function(){return LN.schedule({notifications:[{id:9999,title:"Lịch Phật Giáo",body:"Thông báo thử hoạt động tốt 🙏",schedule:{at:new Date(Date.now()+3000)}}]})}).then(function(){setMsg("Sẽ có thông báo sau 3 giây.")}).catch(err)}
+ else{try{Notification.requestPermission().then(function(p){if(p=="granted"){notify("Lịch Phật Giáo","Thông báo thử hoạt động tốt 🙏");setMsg("Đã gửi thông báo thử.")}else setMsg("Chưa được cấp quyền thông báo.")})}catch(e){setMsg("Trình duyệt này không hỗ trợ thông báo. Hãy dùng bản APK.")}}};
+load();ui();render();upcoming();if(S.on)apply();
+</script>
+</body>
+</html>
